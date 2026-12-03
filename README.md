@@ -100,7 +100,7 @@ The conclusion holds, and its explanation is now correct. [`tests/test_acl.py`](
 - This is one participant (me) in static postures with a 2-muscle model. Muscle forces are comparative model outputs, not measurements, and none of this predicts ACL injury.
 - The model ignores the horizontal ground reaction force's contribution to the knee moment, so it slightly over- or under-estimates the moment depending on sign convention.
 
-**Contribution.** Course project with teammate Josh Njongwe. I designed the experiment, was the participant on the force plate, calculated the shank angles and wrote the background, methods and discussion. The original processing was done in MATLAB. This Python re-analysis, including the raw-data check, was done independently after the course.
+**Contribution.** Course project with teammate Josh Njongwe. I designed the experiment, was the participant on the force plate, calculated the shank angles and wrote the background, methods and discussion. The original analysis used hand calculations, with MATLAB for the muscle-force optimisation. This Python re-analysis, including the raw-data check, was done independently after the course.
 
 ---
 
