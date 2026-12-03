@@ -61,7 +61,7 @@ with acceleration $a$ in g. The search covers every allowed start and end time, 
 
 **Question.** Cutting manoeuvres are a common setting for non-contact ACL injuries. Does the angle between the shank and the ground change how much the knee is loaded?
 
-**Experiment** (BMEG 330 group project, 2 students). One participant held three static cutting postures on a force plate: a self-selected **normal** cut (shank at 54° to the ground), an **upright** cut (77°) and a **low** cut (37°). Shank angles were measured from posture photos.
+**Experiment** (BMEG 330 group project, 2 students). One participant (me) held three static cutting postures on a force plate: a self-selected **normal** cut (shank at 54° to the ground), an **upright** cut (77°) and a **low** cut (37°). Shank angles were measured from posture photos.
 
 **Pipeline** ([`acl/acl_model.py`](acl/acl_model.py))
 
@@ -97,10 +97,10 @@ The conclusion holds, and its explanation is now correct. [`tests/test_acl.py`](
 
 - Channel order [Fx, Fy, Fz, Mx, My, Mz] in N and N·m and the 1000 Hz sampling rate were confirmed from the plate's original `.bsf` recordings, which store the same samples in lb and in-lb.
 - The low-cut file contained the same 30,000-sample trial four times. One copy is used.
-- This is one participant in static postures with a 2-muscle model. Muscle forces are comparative model outputs, not measurements, and none of this predicts ACL injury.
+- This is one participant (me) in static postures with a 2-muscle model. Muscle forces are comparative model outputs, not measurements, and none of this predicts ACL injury.
 - The model ignores the horizontal ground reaction force's contribution to the knee moment, so it slightly over- or under-estimates the moment depending on sign convention.
 
-**Contribution.** Course project with one teammate. Henri designed the experiment, ran the force-plate trials, calculated shank angles and wrote the background, methods and discussion. The original processing was done in MATLAB. This Python re-analysis, including the raw-data check, was done independently after the course.
+**Contribution.** Course project with teammate Josh Njongwe. I designed the experiment, was the participant on the force plate, calculated the shank angles and wrote the background, methods and discussion. The original processing was done in MATLAB. This Python re-analysis, including the raw-data check, was done independently after the course.
 
 ---
 

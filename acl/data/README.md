@@ -1,6 +1,6 @@
 # Force-plate data
 
-Three static cutting-posture trials from a BMEG 330 lab session, recorded with the participant's consent:
+Three static cutting-posture trials from a BMEG 330 lab session, with me as the participant:
 `normal_cut.txt`, `upright_cut.txt` and `low_cut.txt`.
 
 Each row is one sample from an AMTI BP400600 force plate at 1000 Hz, with six comma-separated channels:
