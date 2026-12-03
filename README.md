@@ -63,7 +63,7 @@ with acceleration $a$ in g. The search covers every allowed start and end time, 
 
 **Pipeline** ([`acl/acl_model.py`](acl/acl_model.py))
 
-1. Load the six force-plate channels and find the steadiest loaded 1,000-sample window (least variation in vertical force while the participant is on the plate).
+1. Load the six force-plate channels (AMTI BP400600, 1000 Hz) and find the steadiest loaded one-second window (least variation in vertical force while the participant is on the plate).
 2. Average forces and moments, and compute the centre of pressure: COPₓ = −Mᵧ/F_z, COPᵧ = Mₓ/F_z.
 3. Model the shank-foot segment (0.54 m) as a rigid link from the ground contact to the knee. The vertical ground reaction force then acts at a horizontal lever arm L·cos θ from the knee.
 4. Estimate quadriceps (vastus lateralis) and hamstring (biceps femoris long head) forces by minimising F²_VL + F²_BF. The constraints are knee-moment balance, hamstrings ≥ 20% of quadriceps, and both forces ≥ 0, with moment arms from the literature (40 mm and 26 mm). The closed-form solution is checked against a numerical optimiser (SciPy SLSQP).
@@ -84,7 +84,7 @@ The original report reached the same ranking (upright lowest) but with moments r
 
 <img src="figures/acl_force_windows.png" width="620" alt="Vertical force traces showing the window used originally (before stepping on the plate) and the loaded window used here">
 
-- **The original averages came from the first ~500 samples of each file, recorded before the participant stepped on the plate.** The averages of channel 2 over those samples reproduce the report's "vertical force" exactly (−1.258, −2.518 and −1.368, reported as kN). The vertical force was about 0 N at that point.
+- **The original averages came from the first 0.5 s (500 samples) of each file, recorded before the participant stepped on the plate.** The averages of channel 2 over those samples reproduce the report's "vertical force" exactly (−1.258, −2.518 and −1.368, reported as kN). The vertical force was about 0 N at that point.
 - **Channel 3 is the vertical force.** It rises to about body weight (798 N) when the participant stands on the plate. Channel 2 is a small horizontal force.
 - **The lever arm mixed axes.** The original used |COPₓ − 0.05 m|, where 0.05 m was half the segment's width. Here the lever arm comes from the shank angle and segment length.
 - **The low cut did not have the highest vertical force.** It had the lowest (538 N), so its high knee moment comes from its long lever arm, not from extra force.
@@ -93,7 +93,7 @@ The conclusion holds, and its explanation is now correct. [`tests/test_acl.py`](
 
 **Assumptions and limits**
 
-- The channel order [Fx, Fy, Fz, Mx, My, Mz] in N and N·m is inferred from the data and still needs confirming against the lab's force-plate documentation. The sampling rate is unknown, so time is shown in samples.
+- Channel order [Fx, Fy, Fz, Mx, My, Mz] in N and N·m and the 1000 Hz sampling rate were confirmed from the plate's original `.bsf` recordings, which store the same samples in lb and in-lb.
 - The low-cut file contained the same 30,000-sample trial four times. One copy is used.
 - This is one participant in static postures with a 2-muscle model. Muscle forces are comparative model outputs, not measurements, and none of this predicts ACL injury.
 - The model ignores the horizontal ground reaction force's contribution to the knee moment, so it slightly over- or under-estimates the moment depending on sign convention.

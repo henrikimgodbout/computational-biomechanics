@@ -13,11 +13,11 @@ For each posture this module:
 6. estimates quadriceps (vastus lateralis) and hamstring (biceps femoris long
    head) forces with a two-muscle optimisation.
 
-Assumptions are stated in the README and in each function. In particular the
-channel order [Fx, Fy, Fz, Mx, My, Mz] in N and N*m, with Fz vertical, is
-inferred from the data (Fz reaches about body weight when the participant
-stands on the plate). It has not yet been confirmed against the lab's force
-plate documentation.
+Assumptions are stated in the README and in each function. The text files are
+exports from an AMTI BP400600 force plate sampled at 1000 Hz, with channels
+[Fx, Fy, Fz, Mx, My, Mz] in N and N*m and Fz vertical. This was confirmed
+against the plate's original .bsf recordings, which store the same samples in
+lb and in-lb (the .txt values are the .bsf values x 4.448 and x 0.1130).
 """
 
 from __future__ import annotations
@@ -37,6 +37,7 @@ R_BF_M = 0.026  # hamstring moment arm, Yu et al. 1999
 COACTIVATION = 0.20  # hamstring force >= 20% of quadriceps force
 
 CHANNELS = ["Fx", "Fy", "Fz", "Mx", "My", "Mz"]
+FS_HZ = 1000.0  # sampling rate from the .bsf file header
 
 
 @dataclass

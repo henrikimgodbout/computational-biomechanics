@@ -14,7 +14,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from acl_model import (BODY_MASS_KG, G, analyse_trial, load_trial, muscle_forces_numeric,
+from acl_model import (BODY_MASS_KG, FS_HZ, G, analyse_trial, load_trial, muscle_forces_numeric,
                        original_report_inputs)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,14 +52,15 @@ def main() -> None:
     for ax, (p, f) in zip(axes, TRIALS.items()):
         data = load_trial(DATA / f)
         r = results[p]
-        ax.plot(data[:, 2], color=COLORS[p], lw=1)
-        ax.axvspan(*r.window, color="#f4a261", alpha=0.4, label="steadiest loaded window (used here)")
-        ax.axvspan(0, 500, color="#9aa5b1", alpha=0.4, label="first 500 samples (used in original report)")
+        ax.plot(np.arange(len(data)) / FS_HZ, data[:, 2], color=COLORS[p], lw=1)
+        ax.axvspan(r.window[0] / FS_HZ, r.window[1] / FS_HZ, color="#f4a261", alpha=0.4,
+                   label="steadiest loaded second (used here)")
+        ax.axvspan(0, 0.5, color="#9aa5b1", alpha=0.4, label="first 0.5 s (used in original report)")
         ax.axhline(bw, color="k", ls=":", lw=1, label="body weight")
         ax.set_ylabel("Fz (N)")
         ax.set_title(f"{p.capitalize()} cut", fontsize=10, loc="left")
     axes[0].legend(fontsize=7, frameon=False, loc="upper right")
-    axes[-1].set_xlabel("Sample")
+    axes[-1].set_xlabel("Time (s)")
     fig.tight_layout()
     fig.savefig(FIG / "acl_force_windows.png", dpi=150)
     plt.close(fig)
